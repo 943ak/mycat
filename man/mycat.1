@@ -1,0 +1,106 @@
+.TH MYCAT 1 "December 2025" "mycat 1.0" "User Commands"
+.SH NAME
+mycat \- concatenate files and print on the standard output
+
+.SH SYNOPSIS
+.B mycat
+[\fIOPTION\fR]... [\fIFILE\fR]...
+
+.SH DESCRIPTION
+.B mycat
+reads data from files or standard input and writes it to standard output.
+
+If no FILE is specified, or if FILE is \fB-\fR,
+standard input is read.
+
+The following options and redirections are supported.
+
+.SH OPTIONS
+.TP
+.B -n
+Number all output lines, starting from 1.
+
+.SH REDIRECTION
+.TP
+.B <
+Redirect input from a file instead of standard input.
+
+.TP
+.B >
+Redirect output to a file. The file is created if it does not exist.
+If it exists, it is overwritten.
+
+.TP
+.B >>
+Redirect output to a file in append mode.
+The file is created if it does not exist.
+
+.SH EXAMPLES
+.TP
+Read from standard input:
+.B
+mycat
+
+.TP
+Display the contents of a file:
+.B
+mycat file.txt
+
+.TP
+Display multiple files:
+.B
+mycat file1.txt file2.txt
+
+.TP
+Display file contents with line numbers:
+.B
+mycat -n file.txt
+
+.TP
+Redirect input from a file:
+.B
+mycat < file.txt
+
+.TP
+Redirect output to a file:
+.B
+mycat > output.txt
+
+.TP
+Append output to a file:
+.B
+mycat >> output.txt
+
+.SH EXIT STATUS
+.TP
+.B 0
+Successful execution.
+
+.TP
+.B 1
+An error occurred (file not found, permission denied, etc.).
+
+.SH ERRORS
+Error messages are printed to standard error when a file cannot be opened
+or an invalid argument is supplied.
+
+.SH IMPLEMENTATION DETAILS
+.B mycat
+is implemented in the C programming language and uses low-level UNIX
+system calls such as
+.BR open (2),
+.BR read (2),
+.BR write (2),
+and
+.BR dup2 (2).
+
+.SH AUTHOR
+Written by Abhijeet Kumar Kuila.
+
+.SH SEE ALSO
+.BR cat (1),
+.BR open (2),
+.BR read (2),
+.BR write (2),
+.BR dup (2),
+.BR dup2 (2)
